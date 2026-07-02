@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infografía interactiva: Fracción arancelaria</title>
+  <style>
+    :root{
+      --bg:#f6f8fc;
+      --card:#ffffff;
+      --text:#10203a;
+      --muted:#5c6b80;
+      --primary:#1d4ed8;
+      --primary-2:#0ea5e9;
+      --accent:#14b8a6;
+      --line:#dbe4f0;
+      --shadow:0 12px 30px rgba(15, 23, 42, .08);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:linear-gradient(180deg,#eef4ff 0%, #f8fbff 240px, var(--bg) 100%);
+      color:var(--text);
+      line-height:1.55;
+    }
+    a{color:inherit}
+    .wrap{width:min(1180px,92vw); margin:0 auto}
+    .hero{
+      padding:44px 0 28px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:24px;
+      align-items:center;
+      background:linear-gradient(135deg,#0f172a 0%, #1d4ed8 56%, #0ea5e9 100%);
+      color:#fff;
+      border-radius:34px;
+      padding:30px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .hero-grid::after{
+      content:"";
+      position:absolute;
+      inset:auto -120px -120px auto;
+      width:320px;
+      height:320px;
+      border-radius:50%;
+      background:rgba(255,255,255,.08);
+    }
+    .badge{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      background:rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.16);
+      padding:8px 14px;
+      border-radius:999px;
+      font-size:.92rem;
+      letter-spacing:.2px;
+      margin-bottom:14px;
+    }
+    h1{
+      margin:.1em 0 .25em;
+      font-size:clamp(2rem,4vw,4rem);
+      line-height:1.05;
+    }
+    .hero p{
+      margin:0 0 18px;
+      max-width:62ch;
+      color:rgba(255,255,255,.9);
+      font-size:1.05rem;
+    }
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:18px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:12px 18px;
+      border-radius:14px;
+      text-decoration:none;
+      font-weight:700;
+      transition:.2s ease;
+      border:1px solid transparent;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn.primary{background:#fff;color:#0f172a}
+    .btn.ghost{border-color:rgba(255,255,255,.25);background:transparent;color:#fff}
+    .hero-card{
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.16);
+      border-radius:26px;
+      padding:14px;
+      backdrop-filter:blur(10px);
+      position:relative;
+      z-index:1;
+    }
+    .hero-card img{
+      width:100%;
+      display:block;
+      border-radius:18px;
+      aspect-ratio:4/3;
+      object-fit:cover;
+    }
+    .section{
+      margin:22px 0;
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:26px;
+    }
+    .section h2{
+      margin:0 0 12px;
+      font-size:1.7rem;
+    }
+    .section p.lead{
+      margin:0 0 10px;
+      color:var(--muted);
+      max-width:85ch;
+    }
+    .grid-4{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:14px;
+      margin-top:16px;
+    }
+    .step{
+      background:#f9fbff;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:18px;
+      min-height:120px;
+    }
+    .step .n{
+      width:34px;height:34px;border-radius:999px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--primary),var(--primary-2));
+      color:#fff;font-weight:800;
+      margin-bottom:10px;
+    }
+    .step strong{display:block;margin-bottom:6px}
+    .step span{color:var(--muted)}
+    .note{
+      background:linear-gradient(135deg,#eff6ff,#ecfeff);
+      border:1px solid #bfdbfe;
+      padding:16px 18px;
+      border-radius:18px;
+      margin-top:16px;
+    }
+    .note strong{color:#0f172a}
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:14px;
+      margin-top:14px;
+      list-style:none;
+      padding:0;
+    }
+    .cards li{
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:#fbfdff;
+      padding:18px;
+    }
+    .cards li strong{display:block;margin-bottom:8px}
+    .cards li span{color:var(--muted)}
+    .tabs{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin:14px 0 18px;
+    }
+    .tab{
+      border:1px solid var(--line);
+      background:#f8fbff;
+      color:var(--text);
+      padding:11px 16px;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:700;
+      transition:.2s ease;
+    }
+    .tab.active{
+      background:var(--primary);
+      color:#fff;
+      border-color:var(--primary);
+    }
+    .panel{
+      display:none;
+      animation:fade .2s ease;
+    }
+    .panel.active{display:block}
+    @keyframes fade{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
+    .panel-grid{
+      display:grid;
+      grid-template-columns:.9fr 1.1fr;
+      gap:18px;
+      align-items:center;
+    }
+    .panel-grid img{
+      width:100%;
+      aspect-ratio:4/3;
+      object-fit:cover;
+      border-radius:20px;
+      border:1px solid var(--line);
+    }
+    details{
+      margin-top:14px;
+      border:1px solid var(--line);
+      border-radius:16px;
+      background:#fbfdff;
+      padding:14px 16px;
+    }
+    summary{
+      cursor:pointer;
+      font-weight:800;
+    }
+    summary::-webkit-details-marker{display:none}
+    .chip-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin:14px 0 0;
+    }
+    .chip{
+      background:#eef2ff;
+      color:#1e3a8a;
+      border:1px solid #c7d2fe;
+      border-radius:999px;
+      padding:8px 12px;
+      font-size:.94rem;
+      font-weight:700;
+    }
+    .codebox{
+      border-radius:18px;
+      border:1px dashed #93c5fd;
+      background:linear-gradient(135deg,#eff6ff,#f0f9ff);
+      padding:18px;
+      text-align:center;
+      font-size:2rem;
+      font-weight:900;
+      letter-spacing:.12em;
+      margin:14px 0;
+    }
+    .small-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:12px;
+      margin-top:12px;
+    }
+    .small-grid div{
+      background:#f8fbff;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px;
+      text-align:center;
+    }
+    .small-grid strong{
+      display:block;
+      font-size:1.35rem;
+      margin-bottom:4px;
+    }
+    .small-grid span{color:var(--muted);font-size:.95rem}
+    .links{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:12px;
+    }
+    .links a{
+      background:var(--primary);
+      color:#fff;
+      text-decoration:none;
+      padding:11px 14px;
+      border-radius:14px;
+      font-weight:700;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+    .footer{
+      padding:8px 0 34px;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+    @media (max-width: 920px){
+      .hero-grid,.panel-grid,.grid-4,.cards,.small-grid{grid-template-columns:1fr}
+      .hero{padding-top:18px}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="badge">Infografía interactiva · LIGIE + Reglas Complementarias</div>
+        <h1>Fracción arancelaria de mercancías: Secciones XX, XXI y XXII</h1>
+        <p>
+          Esta guía explica, de manera sencilla, cómo se estructura una fracción arancelaria en México,
+          qué cubren las Secciones XX, XXI y XXII, y cuál es la base legal para interpretarla correctamente.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#estructura">Ver estructura</a>
+          <a class="btn ghost" href="#secciones">Explorar secciones</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Customs_sign.svg/640px-Customs_sign.svg.png"
+             alt="Imagen de aduana o comercio exterior"
+             onerror="this.src='https://via.placeholder.com/640x480?text=Aduana+y+comercio+exterior'">
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="section" id="estructura">
+      <h2>¿Cómo se estructura la fracción arancelaria?</h2>
+      <p class="lead">
+        La clasificación parte de una lógica jerárquica: sección, capítulo, partida, subpartida y fracción.
+        En México, la fracción arancelaria ayuda a identificar con mayor precisión la mercancía y su tratamiento.
+      </p>
+
+      <div class="grid-4">
+        <div class="step">
+          <div class="n">1</div>
+          <strong>Sección</strong>
+          <span>Agrupa mercancías por familias amplias.</span>
+        </div>
+        <div class="step">
+          <div class="n">2</div>
+          <strong>Capítulo</strong>
+          <span>Se identifica normalmente con dos dígitos.</span>
+        </div>
+        <div class="step">
+          <div class="n">3</div>
+          <strong>Partida / Subpartida</strong>
+          <span>Define el producto con más detalle.</span>
+        </div>
+        <div class="step">
+          <div class="n">4</div>
+          <strong>Fracción</strong>
+          <span>Es la clave mexicana de 8 dígitos.</span>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>Idea clave:</strong> el nombre de una sección orienta, pero la clasificación final se determina por las reglas legales, notas y la descripción exacta de la mercancía.
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Base legal y reglas de interpretación</h2>
+      <p class="lead">
+        La clasificación arancelaria se apoya en las Reglas Generales y las Reglas Complementarias de la LIGIE.
+        Además, el SNICE y el buscador oficial permiten consultar fracciones arancelarias y su estructura.
+      </p>
+
+      <ul class="cards">
+        <li><strong>Reglas Generales</strong><span>Sirven para interpretar partidas y subpartidas de manera correcta.</span></li>
+        <li><strong>Reglas Complementarias</strong><span>Ajustan la lectura de la tarifa arancelaria mexicana.</span></li>
+        <li><strong>Notas legales</strong><span>Delimitan qué mercancías entran o no entran en cada sección.</span></li>
+        <li><strong>NICO</strong><span>Agrega dos dígitos adicionales para afinar la identificación comercial.</span></li>
+      </ul>
+    </section>
+
+    <section class="section" id="secciones">
+      <h2>Secciones XX, XXI y XXII</h2>
+      <p class="lead">
+        Haz clic en cada sección para ver qué incluye y un ejemplo real de fracción arancelaria.
+      </p>
+
+      <div class="tabs">
+        <button class="tab active" data-target="xx">Sección XX</button>
+        <button class="tab" data-target="xxi">Sección XXI</button>
+        <button class="tab" data-target="xxii">Sección XXII</button>
+      </div>
+
+      <div class="panel active" id="xx">
+        <div class="panel-grid">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Textile_fabrics.jpg/640px-Textile_fabrics.jpg"
+               alt="Textiles y mercancías diversas"
+               onerror="this.src='https://via.placeholder.com/640x480?text=Mercanc%C3%ADas+diversas'">
+          <div>
+            <h3>Sección XX: Mercancías y productos diversos</h3>
+            <p>
+              Reúne productos cotidianos y manufacturas diversas, como muebles, juguetes, artículos de uso doméstico y otras mercancías variadas.
+            </p>
+            <div class="chip-row">
+              <span class="chip">Muebles</span>
+              <span class="chip">Juguetes</span>
+              <span class="chip">Manufacturas diversas</span>
+            </div>
+            <details>
+              <summary>Ejemplo real</summary>
+              <p>
+                <strong>9403.60.01</strong> suele utilizarse para muebles de madera. La clasificación exacta depende del material,
+                el uso y la descripción legal de la mercancía.
+              </p>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="xxi">
+        <div class="panel-grid">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Museo_del_Prado_2019_46.jpg/640px-Museo_del_Prado_2019_46.jpg"
+               alt="Obra de arte"
+               onerror="this.src='https://via.placeholder.com/640x480?text=Arte+y+antig%C3%BCedades'">
+          <div>
+            <h3>Sección XXI: Objetos de arte, colección y antigüedades</h3>
+            <p>
+              Incluye obras artísticas, piezas de colección y antigüedades. Aquí importa mucho la técnica, el autor,
+              la antigüedad y el valor cultural de la pieza.
+            </p>
+            <div class="chip-row">
+              <span class="chip">Pinturas</span>
+              <span class="chip">Grabados</span>
+              <span class="chip">Esculturas</span>
+              <span class="chip">Antigüedades</span>
+            </div>
+            <details>
+              <summary>Ejemplo real</summary>
+              <p>
+                <strong>9701.10.01</strong> puede referirse a pinturas y dibujos hechos a mano. La clave es verificar si la obra
+                realmente entra en esa descripción legal.
+              </p>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="xxii">
+        <div class="panel-grid">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Customs_-_border_control.jpg/640px-Customs_-_border_control.jpg"
+               alt="Operaciones especiales"
+               onerror="this.src='https://via.placeholder.com/640x480?text=Operaciones+especiales'">
+          <div>
+            <h3>Sección XXII: Operaciones especiales</h3>
+            <p>
+              Esta sección se usa para supuestos particulares previstos por la tarifa. Por eso, suele requerir revisión caso por caso
+              y consulta de la norma aplicable.
+            </p>
+            <div class="chip-row">
+              <span class="chip">Supuestos especiales</span>
+              <span class="chip">Tratamientos particulares</span>
+              <span class="chip">Revisión normativa</span>
+            </div>
+            <details>
+              <summary>Ejemplo práctico</summary>
+              <p>
+                Aquí la fracción puede depender de un supuesto especial definido por la propia tarifa o por una disposición complementaria.
+                Lo importante es confirmar el caso concreto antes de clasificar.
+              </p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Ejemplo de lectura de una fracción</h2>
+      <p class="lead">
+        Tomemos como ejemplo la fracción <strong>9403.60.01</strong>. Así se entiende su estructura:
+      </p>
+
+      <div class="codebox">9403.60.01</div>
+
+      <div class="small-grid">
+        <div><strong>94</strong><span>Capítulo</span></div>
+        <div><strong>03</strong><span>Partida</span></div>
+        <div><strong>60</strong><span>Subpartida</span></div>
+        <div><strong>01</strong><span>Fracción mexicana</span></div>
+      </div>
+
+      <div class="note">
+        <strong>Importante:</strong> la lectura numérica no sustituye el análisis legal. Siempre se debe revisar la descripción de la mercancía,
+        las notas legales y la regla aplicable.
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Fuentes oficiales</h2>
+      <p class="lead">
+        Estas son las referencias que sustentan la información de la infografía:
+      </p>
+      <div class="links">
+        <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LIGIE_2022.pdf" target="_blank" rel="noopener">LIGIE</a>
+        <a href="https://www.snice.gob.mx/cs/avi/snice/ligie.info22.html" target="_blank" rel="noopener">SNICE: LIGIE</a>
+        <a href="https://www.snice.gob.mx/cs/avi/snice/nico.ligie.html" target="_blank" rel="noopener">Estructura NICO</a>
+        <a href="https://www.snice.gob.mx/~oracle/SNICE_DOCS/REGLASCOMPLEMENTARIAS-7MAENMIENDA_20221216-20221216..pdf" target="_blank" rel="noopener">Reglas Complementarias</a>
+      </div>
+    </section>
+
+    <div class="footer">
+      Elaborada para uso educativo y de consulta general. La clasificación arancelaria debe validarse siempre con la versión vigente de la tarifa.
+    </div>
+  </main>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.panel');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.target).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
